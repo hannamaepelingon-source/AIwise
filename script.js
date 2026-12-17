@@ -24,12 +24,12 @@ function showSection(id) {
 // Persisted in sessionStorage so a refresh or tab-switch on unstable
 // mobile data doesn't wipe the student's active code mid-module.
 // Clears automatically when the browser tab is closed.
-// Only the researcher-issued codes AIWISE-01 to AIWISE-20 are accepted. The check
+// Only the researcher-issued codes AIWISE-01 to AIWISE-30 are accepted. The check
 // runs locally in the browser (no network call), and the code is trimmed and
 // uppercased first, so "aiwise-07" works but "AIWISE-7" or "AIWISE 07" do not.
 // This prevents typo codes from creating stray records. It is not security:
 // the list is visible in the page source. Change CODE_COUNT if the sample grows.
-const CODE_COUNT = 20;
+const CODE_COUNT = 30;
 const VALID_CODES = Array.from({ length: CODE_COUNT }, (_, i) => "AIWISE-" + String(i + 1).padStart(2, "0"));
 const CODE_PATTERN = { test: (c) => VALID_CODES.includes(c) };
 function normalizeCode(raw) { return (raw || "").trim().toUpperCase(); }
@@ -255,13 +255,13 @@ const helpFAQ = [
     a: "Sa Home page, pindutin ang 'Open Week 1 steps' o tingnan ang 'Study steps' — bubukas doon ang Week 1, Weeks 2–3, o Week 4 depende sa progress mo. Sa Week 1, sagutan ang pretest (Form A) at ang Responsible Use Survey bago ang mga module. Sa Week 4, sagutan ang posttest (Form B), ang parehong Responsible Use Survey ulit, at ang Usability Evaluation, kasama ang pag-revise ng My AI Rules mo. Pareho ang tanong ng survey sa Week 1 at Week 4 para makita kung may nagbago. Gamitin ang parehong anonymous code sa lahat." },
   { id: "code", q: "Paano gumagana ang anonymous code?", follow: ["signin", "forgot"],
     keys: ["paano gumagana ang code", "anong ginagawa ng code", "ano ang anonymous code", "para saan ang code", "gumagana ang anonymous"],
-    a: "Ang anonymous code mo ay hindi login o password — isang matching identifier ito na nagdurugtong sa lahat ng sagot mong Google Form (pretest, posttest, Responsible Use Survey, Usability Evaluation) at sa iyong My AI Rules entries sa Firebase, nang hindi ginagamit ang pangalan mo. Ibinigay ito sa iyo ng researcher (AIWISE-01 hanggang AIWISE-20), kaya huwag itong baguhin o gawan ng sariling version." },
+    a: "Ang anonymous code mo ay hindi login o password — isang matching identifier ito na nagdurugtong sa lahat ng sagot mong Google Form (pretest, posttest, Responsible Use Survey, Usability Evaluation) at sa iyong My AI Rules entries sa Firebase, nang hindi ginagamit ang pangalan mo. Ibinigay ito sa iyo ng researcher (AIWISE-01 hanggang AIWISE-30), kaya huwag itong baguhin o gawan ng sariling version." },
   { id: "helpbot", q: "Paano gamitin ang chat bubble na ito?", follow: ["steps", "contact"],
     keys: ["help assistant", "bubble chat", "chat bubble", "paano gumamit ng help", "ano ang chat na ito", "ano itong chat", "chat guide"],
     a: "Ang help bubble na ito ay simpleng FAQ assistant lang, hindi totoong AI chatbot. Pumili ka lang ng paksa, tapos ng tanong, at lalabas ang sagot — hindi mo kailangang mag-type. Opsyonal ang text box: kino-keyword match lang nito ang tanong mo sa mga paksang nasa AIwise mismo (mga module, code, My AI Rules, atbp.). Kapag walang tumugma, sasabihin nito nang diretso at ire-refer ka sa instructor, at may button na 'Hindi ko makita ang tanong ko' na magbubukas ng contact ng researcher sa About page. Hindi ito gagawa ng bagong sagot na wala sa site." },
   { id: "signin", q: "Paano mag-sign in?", follow: ["code", "forgot"],
     keys: ["sign in", "mag-sign in", "paano mag", "log in", "gumamit ng code"],
-    a: "I-type mo lang ang eksaktong code na ibinigay sa iyo (AIWISE-01 hanggang AIWISE-20), tapos pindutin ang Continue. Hindi mahalaga kung malaki o maliit ang letra, pero dapat tama ang bawat karakter, kasama ang 0 sa unahan (hal. AIWISE-07, hindi AIWISE-7). Kapag \"Hindi valid ang code\" ang lumabas, tingnan ulit ang code o magtanong sa researcher. Hindi ito login o password — matching identifier lang ito para maiugnay ang iyong pretest, posttest, Responsible Use Survey, My AI Rules, at Usability Evaluation nang hindi gamit ang pangalan mo." },
+    a: "I-type mo lang ang eksaktong code na ibinigay sa iyo (AIWISE-01 hanggang AIWISE-30), tapos pindutin ang Continue. Hindi mahalaga kung malaki o maliit ang letra, pero dapat tama ang bawat karakter, kasama ang 0 sa unahan (hal. AIWISE-07, hindi AIWISE-7). Kapag \"Hindi valid ang code\" ang lumabas, tingnan ulit ang code o magtanong sa researcher. Hindi ito login o password — matching identifier lang ito para maiugnay ang iyong pretest, posttest, Responsible Use Survey, My AI Rules, at Usability Evaluation nang hindi gamit ang pangalan mo." },
   { id: "forgot", q: "Nakalimutan ko ang code ko", follow: ["contact", "signin"],
     keys: ["nakalimutan", "forgot", "lost my code", "wala akong code", "nawala"],
     a: "Kung nakalimutan mo ang iyong anonymous code, hindi ito ma-rerecover dito sa site mismo — walang account system na nakaka-reset nito. Sabihin sa iyong researcher/instructor para makuha ulit ang code na ibinigay sa iyo." },
@@ -383,9 +383,20 @@ function helpRenderMenu(label, optionButtons, layout, showBack, focusFirst) {
 }
 
 function showTopics(focusFirst) {
-  helpRenderMenu("Pumili ng paksa",
-    helpTopics.map(t => helpBtn(t.label, "help-opt topic", (e) => showQuestions(t.id, e.detail === 0))),
-    "grid", false, focusFirst);
+  // Topics are shown as a dropdown so the panel stays tidy.
+  const sel = document.createElement("select");
+  sel.className = "help-select";
+  sel.setAttribute("aria-label", "Pumili ng paksa");
+  const ph = document.createElement("option");
+  ph.value = ""; ph.textContent = "Pumili ng paksa…"; ph.disabled = true; ph.selected = true;
+  sel.appendChild(ph);
+  helpTopics.forEach(t => {
+    const o = document.createElement("option");
+    o.value = t.id; o.textContent = t.label; sel.appendChild(o);
+  });
+  sel.addEventListener("change", () => { if (sel.value) showQuestions(sel.value, true); });
+  helpRenderMenu("Pumili ng paksa", [sel], "select", false, false);
+  if (focusFirst) sel.focus();
 }
 
 function showQuestions(topicId, focusFirst) {
