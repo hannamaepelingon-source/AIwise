@@ -343,6 +343,8 @@ textarea.rules-input:focus { border-color: var(--teal); outline: none; }
 .help-opt:hover { background: var(--teal-light); }
 .help-opt.topic { min-height: 44px; text-align: center; font-weight: 700; background: var(--teal-light); border-color: transparent; color: var(--deep); }
 .help-opt.topic:hover { background: #D3E6E2; }
+.help-select { width: 100%; height: 40px; padding: 0 10px; font-family: inherit; font-size: 13.5px; font-weight: 600; color: var(--deep); background: var(--teal-light); border: 1px solid var(--line); border-radius: 10px; cursor: pointer; }
+.help-select:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
 .help-menu-foot { display: flex; flex-wrap: wrap; gap: 2px 14px; margin-top: 6px; }
 .help-link { background: none; border: none; padding: 6px 2px; font-family: inherit; font-size: 12.5px; font-weight: 600; color: var(--teal-text); text-decoration: underline; cursor: pointer; text-align: left; }
 .help-input-row { display: flex; align-items: center; gap: 6px; padding: 8px 10px; border-top: 1px solid var(--line); }
@@ -415,3 +417,88 @@ textarea.rules-input:focus { border-color: var(--teal); outline: none; }
 
 /* Placeholder text must meet the same contrast as body text */
 ::placeholder { color: var(--muted); opacity: 1; }
+
+/* ===== Desktop layout (screens 900px and wider) =====
+   Everything above this line is the phone layout and is unchanged.
+   These rules only apply from 900px up, so phones and small tablets
+   keep exactly the same layout as before. */
+@media (min-width: 900px) {
+  :root {
+    --g-wide: max(32px, calc((100vw - 1120px) / 2));  /* side gutter that centers a 1120px column */
+  }
+
+  /* Top bar and menu */
+  nav { padding: 16px var(--g-wide); }
+  .logo { font-size: 20px; }
+  .menu-btn {
+    position: fixed; right: 98px; bottom: 33px; z-index: 50;
+    height: 44px; padding: 0 20px; font-size: 14px; font-weight: 600;
+    background: var(--btn-teal); border: none; border-radius: 22px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+  }
+  .menu-btn:hover { background: var(--deep); border: none; }
+  .navlinks {
+    position: fixed; top: auto; bottom: 88px; right: 98px; width: 300px;
+    padding: 8px 18px 12px; border-radius: 12px;
+    border: 1px solid rgba(255,255,255,0.2);
+    box-shadow: 0 12px 32px rgba(0,0,0,0.28); z-index: 20;
+  }
+  .navlinks button.navlink { font-size: 15px; padding: 11px 4px; }
+
+  /* Home: full-width hero, content kept in a centered 1120px column */
+  #home { max-width: none; padding: 0 0 56px; }
+  #home .hero {
+    margin: 0 !important;
+    padding: 72px var(--g-wide) 80px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 380px;
+    column-gap: 64px;
+    align-items: start;
+  }
+  #home .hero .eyebrow { grid-column: 1; justify-self: start; }
+  #home .hero h1 { grid-column: 1; font-size: 46px; max-width: 18ch; margin-bottom: 18px; }
+  #home .hero p { grid-column: 1; font-size: 18px; max-width: 52ch; margin-bottom: 0; }
+  #home .hero .cta-row { grid-column: 2; grid-row: 1 / span 3; align-self: center; gap: 12px; }
+  #home .hero .btn { padding: 16px 22px; font-size: 16px; }
+  #home .trust { margin: 0 !important; padding: 16px var(--g-wide); font-size: 14px; }
+
+  /* Module cards in two columns, study steps in three */
+  #home section.modules {
+    padding: 52px var(--g-wide) 8px;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    align-items: stretch;
+  }
+  #home section.modules > .section-label,
+  #home section.modules > .progress-summary { grid-column: 1 / -1; margin: 0; }
+  #home section.modules > .module-card { margin-bottom: 0; padding: 20px; }
+  #home section.modules > .module-card:last-of-type { grid-column: 1 / -1; }
+  #home section.modules .module-card h3 { font-size: 17px; }
+  #home section.modules .module-card p { font-size: 14px; }
+  #home section#studySteps { grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; }
+  #home section#studySteps > .step-row { margin-bottom: 0; }
+  #home footer { padding: 28px var(--g-wide) 48px; margin-top: 24px; }
+  #home footer .foot-links { justify-content: center; }
+
+  /* Reading pages (modules, My AI Rules, About): wider, slightly larger text */
+  .page-section { max-width: 760px; padding: 44px 32px 72px; }
+  .page-section h2 { font-size: 30px; }
+  .page-section .body-copy { font-size: 16px; }
+  .info-box { font-size: 15px; padding: 18px 20px; }
+  textarea.rules-input { min-height: 180px; font-size: 15px; }
+
+  /* AI Tools directory: two columns of cards under full-width headings */
+  #ai-tools { max-width: 1000px; }
+  #ai-tools.active {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 16px; row-gap: 12px; align-content: start;
+  }
+  #ai-tools > :not(.ai-tool-card) { grid-column: 1 / -1; }
+  #ai-tools > .ai-tool-card { margin-bottom: 0; }
+
+  /* Floating help and code gate */
+  .help-fab { right: 32px; bottom: 28px; }
+  .help-panel { right: 32px; bottom: 96px; width: 380px; }
+  .code-gate-card { max-width: 420px; padding: 28px; }
+}
