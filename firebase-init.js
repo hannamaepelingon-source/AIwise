@@ -49,5 +49,3 @@ window.saveAIRulesToFirebase = async function (code, rulesText) {
     timestamp: serverTimestamp()
   });
 };
-
-
