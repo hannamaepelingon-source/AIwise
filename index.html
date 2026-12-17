@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>AIwise — Learn to use AI responsibly</title>
-<link rel="stylesheet" href="style.css" />
+<link rel="stylesheet" href="style.css?v=13" />
 </head>
 <body>
 
@@ -93,7 +93,7 @@
     <p class="progress-summary">Your researcher tells you when each week starts.</p>
 
     <details class="step-row" id="step-w1">
-      <summary><span>Week 1</span><span class="step-meta">2 forms</span></summary>
+      <summary><span>Week 1</span> <span class="step-meta">2 forms</span></summary>
       <div class="step-body step-links">
         <button class="btn btn-outline-teal" onclick="goToForm('pretest')">Pretest</button>
         <button class="btn btn-outline-teal" onclick="goToForm('responsibleUseWeek1')">Responsible Use Survey</button>
@@ -101,14 +101,14 @@
     </details>
 
     <details class="step-row" id="step-w23">
-      <summary><span>Weeks 2–3</span><span class="step-meta" id="metaW23">0 of 4 modules</span></summary>
+      <summary><span>Weeks 2–3</span> <span class="step-meta" id="metaW23">0 of 4 modules</span></summary>
       <div class="step-body step-links">
         <button class="btn btn-outline-teal" onclick="showSection('ai-rules')">My AI Rules</button>
       </div>
     </details>
 
     <details class="step-row" id="week4Group">
-      <summary><span>Week 4</span><span class="step-meta" id="metaW4">4 steps</span></summary>
+      <summary><span>Week 4</span> <span class="step-meta" id="metaW4">4 steps</span></summary>
       <div class="step-body step-links">
         <p class="step-note" id="week4Note"></p>
         <button class="btn btn-outline-teal" onclick="goToForm('posttest')">Posttest</button>
@@ -320,8 +320,8 @@
   <div class="body-copy">
     <p>AIwise is part of an undergraduate research study on AI literacy among IT students in the College of Computer and Information Science (CCIS) at the University of Antique. The study looks at whether using this website changes students' AI literacy knowledge and their self-reported habits around responsible AI use, through a four-week pretest-posttest design.</p>
     <p><strong>Why AIwise exists.</strong> Most AI guidance wasn't written for Filipino students on limited data plans, switching between English and Filipino mid-sentence. AIwise was built specifically for that reality, and it only works because students like you help test it.</p>
-    <p>This site was designed and built by Hanna, an IT student at CCIS, University of Antique, under the guidance of Mrs. Keller . Participation in the associated research study is entirely voluntary — see the consent form you signed for full details on what's involved and how your data is protected.</p>
-    <p id="aboutContact">Questions about the study? Reach Hanna Pelingon at email: hannamaepelingon@gmail.com </p>
+    <p>This site was designed and built by [Your Name], an IT student at CCIS, University of Antique, under the guidance of [Adviser's Name]. Participation in the associated research study is entirely voluntary — see the consent form you signed (ask the researcher for a copy) for full details on what's involved and how your data is protected.</p>
+    <p id="aboutContact">Questions about the study? Reach [Your Name] at [your email/contact].</p>
   </div>
   <div class="info-box" id="aboutData">
     <h3>How your data is handled</h3>
@@ -330,6 +330,9 @@
   </div>
 </div>
 
+<!-- Help Assistant: a scripted FAQ helper, not a real AI chatbot. Students tap a topic
+     and then a question (typing is optional and keyword-matched) and it answers only from
+     AIwise's own content — no API calls, no external AI model, no data sent or stored anywhere. -->
 <button class="help-fab" id="helpFab" aria-label="Open help assistant" onclick="toggleHelp()">💬</button>
 <div class="help-panel hidden" id="helpPanel">
   <div class="help-panel-header">
@@ -343,14 +346,14 @@
   <div class="help-menu" id="helpMenu" role="group" aria-label="Mga paksa at tanong"></div>
   <div class="help-input-row">
     <input type="text" id="helpInput" placeholder="I-type ang tanong" aria-label="I-type ang tanong mo (opsyonal)" onkeydown="if(event.key==='Enter') askHelp()" />
-    <button type="button" class="help-clear" onclick="clearHelp()" aria-label="Clear chat conversation">Clear chat</button>
+    <button type="button" class="help-clear" onclick="clearHelp()" aria-label="Clear chat conversation">Clear</button>
     <button type="button" class="help-send" onclick="askHelp()">Send</button>
   </div>
 </div>
 
-<script type="module" src="firebase-init.js"></script>
+<script type="module" src="firebase-init.js?v=11"></script>
 
-<script src="script.js"></script>
+<script src="script.js?v=12"></script>
 
 </body>
 </html>
